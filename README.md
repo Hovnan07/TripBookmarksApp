@@ -22,6 +22,60 @@ yarn start
 
 With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
 
+### Project Structure
+```
+TripBookmarksApp/
+├── App.tsx                           # Main app entry point
+├── src/                              # Source code directory
+│   ├── components/                   # Reusable UI components
+│   │   ├── ui/                      # Generic UI components
+│   │   │   ├── LoadingSpinner.tsx   # Loading indicator component
+│   │   │   ├── SearchInput.tsx      # Search input component
+│   │   │   └── EmptyState.tsx       # Empty state component
+│   │   ├── places/                  # Place-specific components
+│   │   │   └── PlaceCard.tsx        # Place card component
+│   │   ├── bluetooth/               # Bluetooth-specific components
+│   │   │   ├── DeviceCard.tsx       # Device card component
+│   │   │   └── BluetoothHeader.tsx  # Bluetooth header component
+│   │   └── index.ts                 # Component exports
+│   ├── screens/                     # Screen components
+│   │   ├── PlacesListScreen.tsx     # Places list screen
+│   │   ├── PlaceDetailsScreen.tsx   # Place details screen
+│   │   ├── BookmarksScreen.tsx      # Bookmarks screen
+│   │   ├── BluetoothScreen.tsx      # Bluetooth scanner screen
+│   │   └── index.ts                 # Screen exports
+│   ├── navigation/                  # Navigation configuration
+│   │   ├── TabNavigator.tsx         # Bottom tab navigator
+│   │   └── PlacesStack.tsx          # Places stack navigator
+│   ├── services/                    # Business logic services
+│   │   ├── BluetoothService.ts      # Bluetooth operations
+│   │   ├── PlacesService.ts         # Places API operations
+│   │   ├── MapService.ts            # Maps integration
+│   │   └── index.ts                 # Service exports
+│   ├── stores/                      # State management
+│   │   └── useAppStore.ts           # Zustand store configuration
+│   ├── hooks/                       # Custom React hooks
+│   │   ├── usePlaces.ts             # Places-related hooks
+│   │   ├── useBluetooth.ts          # Bluetooth-related hooks
+│   │   └── index.ts                 # Hook exports
+│   ├── types/                       # TypeScript type definitions
+│   │   └── index.ts                 # Type exports
+│   └── constants/                   # App constants
+│       └── index.ts                 # Color themes, spacing, etc.
+├── android/                         # Android-specific configurations
+├── ios/                            # iOS-specific configurations
+├── package.json                    # Dependencies and scripts
+└── README.md                       # This file
+```
+
+### Architecture & Design Patterns
+- **Clean Architecture**: Clear separation of concerns with dedicated layers
+- **Feature-based Organization**: Components grouped by feature/domain
+- **Service Layer**: Business logic abstracted into reusable services
+- **Custom Hooks**: Reusable logic extracted into custom hooks
+- **Singleton Pattern**: Services implemented as singletons for consistent state
+- **Dependency Injection**: Easy to mock and test individual components
+
 ### Android
 
 ```sh
